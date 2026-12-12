@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eaf2ff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SNBT Journey">
+<title>My SNBT Journey 2027</title>
+<style>
+:root{--acc:#668fc8;--bar1:#91b9ee;--bar2:#e8a9c2;--bubble:#fffffff0;--ink:#30425f;--muted:#7d8ba3;--blue:#dceaff;--blue2:#8fb8ee;--pink:#ffe2ec;--pink2:#f3a9c2;--lav:#eee7ff;--lav2:#b9a5ee;--mint:#e0f4ed;--line:#e8edf5;--white:#fff;--shadow:0 10px 30px #38507812;--page:#f7f9fd;--card:#fff;--head:linear-gradient(120deg,#e5efff,#fceaf1 60%,#f0eaff)}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;transition:background .25s,color .25s}header{background:var(--head);transition:background .25s}.card{background:var(--card);transition:background .25s,border .25s,backdrop-filter .25s}
+header{background:var(--head);padding:26px 18px 22px;border-bottom:1px solid #edf0f7}
+.wrap{max-width:1100px;margin:auto;padding:0 16px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center}.brand{font-size:23px;font-weight:850;letter-spacing:-.6px}.sub{color:#667995;font-size:13px}.tag{background:#fff9;border:1px solid #fff;padding:7px 12px;border-radius:99px;font-size:12px;font-weight:700}
+nav{display:flex;gap:8px;overflow:auto;padding:14px 0 0}.tab{border:0;background:#ffffffa8;color:#60718b;padding:9px 14px;border-radius:12px;font-weight:700;white-space:nowrap;cursor:pointer}.tab.active{background:#fff;color:#395d91;box-shadow:var(--shadow)}
+main{padding:22px 0 50px}.page{display:none}.page.active{display:block}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,1fr)}.two{grid-template-columns:1.15fr .85fr}.three{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow);min-width:0}.card h2,.card h3{margin:0 0 12px;letter-spacing:-.3px}.card h2{font-size:18px}.card h3{font-size:15px}.muted{color:var(--muted);font-size:12px}.num{font-size:27px;font-weight:850;letter-spacing:-1px;margin-top:4px}.pill{display:inline-block;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:750;background:var(--blue);color:#41648e}.pink{background:var(--pink);color:#92516a}.lav{background:var(--lav);color:#695894}.mint{background:var(--mint);color:#477d69}
+button,.btn{border:0;border-radius:11px;padding:10px 13px;background:#e5efff;color:#355b8d;font-weight:750;cursor:pointer}button.primary{background:var(--acc);color:#fff}button.softpink{background:#ffedf2;color:#9b5972}button.danger{background:#fff0f0;color:#a45151}button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{width:100%;border:1px solid #e1e7f0;background:#fbfcff;color:var(--ink);border-radius:10px;padding:10px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:#9dbbe7}label{display:block;font-size:12px;font-weight:750;color:#71809a;margin:9px 0 5px}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.formgrid .full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.timer{text-align:center;padding:20px 8px}.timer-mode{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}.timer-mode button{font-size:12px;padding:8px 11px}.clock{font-size:65px;font-weight:850;letter-spacing:-3px;margin:15px 0 3px;font-variant-numeric:tabular-nums}.timer-note{max-width:310px;margin:0 auto 12px}.bar{height:9px;background:#edf1f7;border-radius:99px;overflow:hidden}.bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--bar1),var(--bar2));width:0%;border-radius:99px}.list{display:grid;gap:8px}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0f2f7}.item:last-child{border:0}.item strong{font-size:13px}.item small{display:block;color:var(--muted);font-size:11px}.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dow{text-align:center;color:#8794a9;font-size:11px;font-weight:800;padding:5px}.day{min-height:76px;background:#fbfcff;border:1px solid #edf0f6;border-radius:10px;padding:6px;font-size:12px;cursor:pointer;position:relative}.day.out{opacity:.35}.day.today{border:2px solid #8db1e4}.day.selected{background:#eef4ff;border-color:#83a9dc}.day .dnum{font-weight:800}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#eaa5bf;margin:2px}.day .event{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;background:#fce8ef;color:#92516a;border-radius:4px;padding:2px;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid #eef1f6}th{color:#7d8ba3;font-size:11px}canvas{width:100%;height:190px;display:block}.empty{color:#9aa5b7;text-align:center;padding:18px;font-size:13px}.checkrow{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #f0f2f7}.checkrow input{width:auto;accent-color:#789ed0}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#344866;color:#fff;padding:10px 15px;border-radius:12px;font-size:13px;display:none;z-index:5}
+footer{text-align:center;color:#9aa5b7;font-size:11px;padding:10px 10px 120px}
+
+body.theme-glass{--page:linear-gradient(135deg,#dceaff 0%,#fce5ef 48%,#e9e1ff 100%);--card:#ffffff55;--line:#ffffff80;--head:linear-gradient(120deg,#dceaffaa,#fceaf1aa 60%,#eee7ffaa);--shadow:0 12px 34px #526b9a20}
+body.theme-glass .card{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid #ffffffa8;box-shadow:0 12px 34px #526b9a20}
+body.theme-glass .tab{background:#ffffff55;backdrop-filter:blur(12px)}
+body.theme-glass .tab.active{background:#ffffffc9}
+body.theme-lavender{--page:#f4f0ff;--card:#fffaff;--line:#e9e0fb;--head:linear-gradient(120deg,#e8ddff,#fce5f0 65%,#e2eaff)}
+body.theme-mint{--page:#eff9f5;--card:#fbfffd;--line:#dcefe7;--head:linear-gradient(120deg,#dff5ed,#e7efff 65%,#fce8ef)}
+.theme-picker{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.theme-picker select{width:auto;min-width:145px;padding:8px 10px;background:#ffffffb8}
+.streak-number{font-size:34px;font-weight:900;letter-spacing:-1px}.streak-days{display:flex;gap:5px;margin-top:10px}.streak-days span{flex:1;text-align:center;padding:7px 2px;border-radius:9px;background:#f2f5fa;color:#91a0b5;font-size:10px;font-weight:800}.streak-days span.done{background:#ffe6ee;color:#a65372}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.two,.three{grid-template-columns:1fr}.brand{font-size:20px}.day{min-height:64px;padding:4px}.day .event{font-size:8px}.clock{font-size:56px}.card{padding:14px}}
+
+body.theme-lavender{--acc:#8b74d6;--bar1:#b9a5ee;--bar2:#f3a9c8}
+body.theme-mint{--acc:#5aa98d;--bar1:#8fd3bb;--bar2:#9fc2f0}
+body.theme-meadow{--page:#f1f7e8;--card:#fdfff8;--line:#dfebcb;--head:linear-gradient(120deg,#d9efc4,#f4f0c8 55%,#d5eee4);--acc:#6aa05a;--bar1:#a8d18a;--bar2:#f2d27a;--ink:#2f4a33;--muted:#74886f}
+body.theme-sunset{--page:#fff3ec;--card:#fffdfb;--line:#f6e0d3;--head:linear-gradient(120deg,#ffdcc7,#ffd3e0 55%,#fff0c4);--acc:#e0845f;--bar1:#f5b183;--bar2:#f08fb0;--ink:#4d3340;--muted:#a08490}
+body.theme-ocean{--page:#edf7fb;--card:#fbfeff;--line:#d3e8f1;--head:linear-gradient(120deg,#cfeefa,#dbe8ff 55%,#d4f4ea);--acc:#4f94b8;--bar1:#7cc3e0;--bar2:#9fd9c3;--ink:#23445a;--muted:#6f8ea0}
+body.theme-midnight{--page:#11162a;--card:#1a2139;--line:#2a3354;--head:linear-gradient(120deg,#1c2444,#2b2150 60%,#1c2f50);--shadow:0 10px 30px #00000040;--bubble:#232c4c;--acc:#7c9cf0;--bar1:#6f8fe8;--bar2:#c79bf0;--ink:#e7ecf8;--muted:#95a3c0}
+body.theme-midnight .sub{color:#a9b6d4}
+body.theme-midnight .tag{background:#ffffff14;border-color:#ffffff22}
+body.theme-midnight .tab{background:#ffffff12;color:#b4c2e0}
+body.theme-midnight .tab.active{background:#2b3558;color:#fff}
+body.theme-midnight input,body.theme-midnight select,body.theme-midnight textarea,body.theme-midnight .theme-picker select{background:#131a31;border-color:#2c3658;color:var(--ink)}
+body.theme-midnight button,body.theme-midnight .btn{background:#26305a;color:#c3d3f5}
+body.theme-midnight button.primary{background:var(--acc);color:#0f1428}
+body.theme-midnight button.softpink{background:#3a2a4d;color:#f0bfdc}
+body.theme-midnight button.danger{background:#40283a;color:#f2b3b3}
+body.theme-midnight .day{background:#141b33;border-color:#2a3354}
+body.theme-midnight .day.selected{background:#222d52;border-color:#5a78c0}
+body.theme-midnight .item,body.theme-midnight .checkrow,body.theme-midnight th,body.theme-midnight td{border-color:#2a3354}
+body.theme-midnight .bar{background:#2a3354}
+body.theme-midnight .streak-days span{background:#222a47;color:#8795b6}
+body.theme-midnight .streak-days span.done{background:#4a2c47;color:#ffc2dc}
+body.theme-midnight label{color:#a5b3d0}
+body.theme-midnight .pill{background:#26305a;color:#bcd0f5}
+body.theme-midnight .pill.pink{background:#43284a;color:#f4b9d6}
+body.theme-midnight .pill.lav{background:#34295f;color:#cdbdf5}
+body.theme-midnight .pill.mint{background:#1f4140;color:#a8e0cf}
+body.theme-midnight .day .event{background:#43284a;color:#f4b9d6}
+.timer-mode button.active{background:var(--acc);color:#fff}
+
+/* ambient animation */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+#fx span{position:absolute;top:0;left:var(--l);font-size:var(--s);opacity:0;will-change:transform,opacity}
+@keyframes fall{0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:0}10%{opacity:.75}90%{opacity:.75}100%{transform:translate3d(var(--dx,30px),110vh,0) rotate(300deg);opacity:0}}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.9;transform:scale(1.15)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes wag{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
+@keyframes drift{0%,100%{transform:translateX(-4px)}50%{transform:translateX(5px)}}
+@keyframes hop{0%{transform:translateY(0) scale(1,1)}25%{transform:translateY(0) scale(1.08,.9)}55%{transform:translateY(-22px) scale(.95,1.06)}100%{transform:translateY(0) scale(1,1)}}
+@keyframes pop{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.1);opacity:0}}
+
+/* study buddy */
+.buddy{position:fixed;right:10px;bottom:12px;z-index:4;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none}
+.buddy-fig{width:92px;height:92px;cursor:pointer;pointer-events:auto;filter:drop-shadow(0 6px 8px #00000022);-webkit-tap-highlight-color:transparent}
+.buddy-fig svg{width:100%;height:100%;overflow:visible}
+.bubble{max-width:200px;background:var(--bubble);color:var(--ink);border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:8px 11px;font-size:12px;font-weight:650;box-shadow:var(--shadow);margin-bottom:6px;opacity:0;transform:translateY(6px) scale(.96);transition:opacity .25s,transform .25s}
+.bubble.show{opacity:1;transform:none}
+.prop{position:absolute;right:82px;bottom:10px;font-size:22px;display:none;animation:bob 2.4s ease-in-out infinite}
+.buddy.studying .prop{display:block}
+.buddy.off{display:none}
+.buddy-fig svg .fig-body{animation:bob 3.4s ease-in-out infinite}
+.buddy-fig svg .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.8s infinite}
+.buddy-fig svg .sprout{animation:sway 3.6s ease-in-out infinite}
+.buddy-fig svg .tail{animation:wag 2.6s ease-in-out infinite}
+.buddy-fig svg .drift{animation:drift 6s ease-in-out infinite}
+.buddy-fig svg .tw{animation:twinkle 2.4s ease-in-out infinite}
+.buddy.studying .eye{animation:none;transform:scaleY(.5)}
+.buddy.studying .fig-body{animation-duration:6s}
+.buddy.celebrate .buddy-fig{animation:hop .6s ease 3}
+.confetti{position:fixed;z-index:8;pointer-events:none;font-size:18px;animation:pop 1.3s ease-out forwards}
+
+/* alarm banner */
+.alarm{position:fixed;top:12px;left:50%;transform:translate(-50%,-160%);width:min(92vw,420px);background:var(--bubble);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 14px 40px #2a3b5c30;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:7;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.alarm.show{transform:translate(-50%,0)}
+.alarm strong{font-size:14px}
+
+@media(max-width:760px){.buddy-fig{width:76px;height:76px}.bubble{max-width:170px;font-size:11.5px}.prop{right:66px}}
+@media(prefers-reduced-motion:reduce){#fx{display:none}.buddy *,.buddy{animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div><div class="brand">My SNBT Journey <span style="font-size:19px">🎀</span></div><div class="sub">little progress, big dreams · SNBT 2027</div></div><div style="display:grid;gap:6px;justify-items:end"><div class="tag">🌷 study tracker</div><div class="tag" id="timerChip" style="display:none;cursor:pointer" onclick="go('pomodoro')"></div><div class="theme-picker"><label for="themeSelect" style="margin:0">Tema</label><select id="themeSelect" aria-label="Pilih tema"><option value="pastel">Pastel dream</option><option value="glass">Glass / transparan</option><option value="lavender">Lavender</option><option value="mint">Mint fresh</option><option value="meadow">Meadow (hijau teduh)</option><option value="sunset">Sunset peach</option><option value="ocean">Ocean calm</option><option value="midnight">Midnight (gelap)</option></select></div></div></div>
+ <nav>
+  <button class="tab active" data-page="home">🏠 Dashboard</button><button class="tab" data-page="scores">📊 Nilai TO</button><button class="tab" data-page="pomodoro">⏳ Pomodoro</button><button class="tab" data-page="calendar">🗓️ Kalender</button><button class="tab" data-page="targets">✨ Target harian</button><button class="tab" data-page="settings">⚙️ Pengaturan</button>
+ </nav>
+</div></header>
+<main class="wrap">
+<section class="page active" id="home">
+ <div class="grid stats">
+  <div class="card"><div class="muted">Total tryout</div><div class="num" id="statTO">0</div><span class="pill">all platforms</span></div>
+  <div class="card"><div class="muted">Rata-rata skor TO</div><div class="num" id="statAvg">—</div><span class="pill pink">score progress</span></div>
+  <div class="card"><div class="muted">Total waktu belajar</div><div class="num" id="statTime">0j 0m</div><span class="pill lav">focus time</span></div>
+  <div class="card"><div class="muted">Target harian selesai</div><div class="num" id="statTasks">0%</div><span class="pill mint">today's goals</span></div><div class="card"><div class="muted">Study streak</div><div class="num" id="streakStat">🔥 0</div><span class="pill pink" id="bestStreakTag">Best: 0 hari</span></div>
+ </div>
+ <div class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><h2 style="margin:0">⏰ Countdown SNBT</h2><div class="muted">Atur tanggal ujianmu dan cek jadwal resmi di laman SNPMB.</div></div><span class="pill lav" id="cdBadge">Atur tanggal</span></div><div class="grid three" style="margin-top:12px"><div><div class="muted">Sisa hari</div><div class="streak-number" id="cdDays">—</div></div><div><div class="muted">Sisa minggu</div><div class="streak-number" id="cdWeeks">—</div></div><div><div class="muted">Tanggal ujian</div><input type="date" id="examDate" style="margin-top:6px"></div></div><div class="muted" id="cdHint" style="margin-top:8px"></div></div>
+ <div class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div><h2 style="margin:0">🔥 Study streak</h2><div class="muted">Belajar sedikit demi sedikit, yang penting konsisten.</div></div><span class="pill pink" id="streakBadge">Keep going!</span></div><div class="grid three" style="margin-top:12px"><div><div class="muted">Streak sekarang</div><div class="streak-number" id="currentStreak">0 hari</div></div><div><div class="muted">Rekor terbaik</div><div class="streak-number" id="bestStreak">0 hari</div></div><div><div class="muted">Hari aktif</div><div class="streak-number" id="activeDays">0</div></div></div><div class="streak-days" id="weekStreak"></div><div class="muted" style="margin-top:8px">Hari aktif dihitung jika kamu menyelesaikan target harian atau menyelesaikan sesi Pomodoro fokus.</div></div>
+ <div class="grid two" style="margin-top:14px">
+  <div class="card"><h2>📈 Perjalanan skor TO</h2><div class="muted">Semua tryout yang kamu input, dari platform mana pun.</div><canvas id="homeChart" width="650" height="210"></canvas><div id="homeChartEmpty" class="empty">Belum ada nilai TO. Yuk input hasil pertamamu!</div></div>
+  <div class="card"><h2>🎯 Target skor</h2><div class="muted">Atur target totalmu, lalu pantau pencapaiannya.</div><div class="num" id="targetDisplay">—</div><div class="bar" style="margin:12px 0"><span id="targetBar"></span></div><div class="muted" id="targetCaption">Belum ada target skor.</div><div class="actions"><button onclick="go('scores')">Input nilai TO</button><button class="softpink" onclick="editTarget()">Atur target</button></div></div>
+ </div>
+ <div class="grid two" style="margin-top:14px">
+  <div class="card"><h2>🌼 Fokus hari ini</h2><div id="homeTasks" class="list"></div><div class="actions"><button onclick="go('targets')">Kelola target harian</button></div></div>
+  <div class="card"><h2>🗓️ Agenda terdekat</h2><div id="upcoming" class="list"></div><div class="actions"><button onclick="go('calendar')">Buka kalender</button></div></div>
+ </div>
+</section>
+<section class="page" id="scores">
+ <div class="grid two">
+  <div class="card"><h2>📝 Tambahkan hasil tryout</h2><div class="muted">Masukkan hasil dari platform apa pun. Input manual agar semua nilaimu terkumpul.</div>
+  <form id="scoreForm"><div class="formgrid">
+   <div><label>Tanggal</label><input type="date" id="sDate" required></div><div><label>Platform</label><input id="sPlatform" placeholder="Pahamify, Edudiksi..." required></div>
+   <div><label>Nama tryout</label><input id="sName" placeholder="TO ke-1 / Tryout Babak 1" required></div><div><label>Skor total</label><input type="number" id="sTotal" min="0" max="1000" step="0.01" placeholder="Contoh: 550" required></div>
+   <div class="full"><label>Skor per subtes (opsional)</label></div>
+   <div><label>PU</label><input type="number" id="sPU" min="0" step=".01" placeholder="—"></div><div><label>PPU</label><input type="number" id="sPPU" min="0" step=".01" placeholder="—"></div>
+   <div><label>PBM</label><input type="number" id="sPBM" min="0" step=".01" placeholder="—"></div><div><label>PK</label><input type="number" id="sPK" min="0" step=".01" placeholder="—"></div>
+   <div><label>LBI</label><input type="number" id="sLBI" min="0" step=".01" placeholder="—"></div><div><label>LBE</label><input type="number" id="sLBE" min="0" step=".01" placeholder="—"></div>
+   <div><label>PM</label><input type="number" id="sPM" min="0" step=".01" placeholder="—"></div>
+   <div class="full"><label>Evaluasi / catatan</label><textarea id="sNote" rows="2" placeholder="Materi yang perlu diperbaiki..."></textarea></div>
+  </div><div class="actions"><button class="primary" type="submit">Simpan hasil TO ✨</button></div></form>
+  </div>
+  <div class="card"><h2>🎯 Pengaturan target skor</h2><label>Target skor total</label><input type="number" id="targetInput" min="1" max="1000" placeholder="Masukkan target"><label>Target kampus / jurusan</label><input id="campusInput" placeholder="Psikologi UNAIR"><div class="actions"><button class="primary" onclick="saveTarget()">Simpan target</button></div><p class="muted">Target adalah patokan belajarmu, bukan jaminan kelulusan. Sesuaikan setelah melihat hasil tryout dan informasi seleksi resmi.</p></div>
+ </div>
+ <div class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><h2 style="margin:0">🧠 Analisis subtes</h2><div class="muted">Rata-rata dan skor terakhir tiap subtes, dari tryout yang kamu isi per subtes.</div></div><span class="pill pink" id="weakTag">—</span></div><div id="subAnalysis" style="margin-top:12px"></div><div class="muted" id="subInsight" style="margin-top:8px"></div></div>
+ <div class="card" style="margin-top:14px"><h2>📚 Riwayat tryout</h2><div style="overflow:auto"><table><thead><tr><th>Tanggal</th><th>Platform / TO</th><th>Total</th><th>Evaluasi</th><th></th></tr></thead><tbody id="scoreRows"></tbody></table></div><div id="scoreEmpty" class="empty">Belum ada data tryout.</div></div>
+</section>
+<section class="page" id="pomodoro">
+ <div class="grid two">
+  <div class="card timer"><h2>⏳ Focus room</h2><div class="timer-mode"><button class="active" data-min="25" data-mode="Fokus">Fokus 25m</button><button data-min="5" data-mode="Istirahat">Istirahat 5m</button><button data-min="15" data-mode="Istirahat panjang">Istirahat 15m</button></div><div class="clock" id="clock">25:00</div><div class="muted timer-note" id="timerLabel">Waktunya fokus satu langkah kecil 🌷</div><div class="bar"><span id="timerBar"></span></div><div class="actions" style="justify-content:center"><button class="primary" id="startTimer">Mulai</button><button id="pauseTimer">Jeda</button><button class="softpink" id="resetTimer">Ulangi</button></div><div class="muted" style="margin-top:12px">Sesi fokus yang selesai akan otomatis menambah total waktu belajarmu.</div></div>
+  <div class="card"><h2>🌱 Catatan sesi</h2><label>Apa yang sedang dipelajari?</label><input id="focusTopic" placeholder="Contoh: Penalaran Umum - simpulan"><label>Total fokus hari ini</label><div class="num" id="todayFocus">0 menit</div><label>Total fokus keseluruhan</label><div class="num" id="allFocus">0 menit</div><div class="muted">Timer istirahat tidak dihitung sebagai waktu belajar.</div></div>
+ </div>
+</section>
+<section class="page" id="calendar">
+ <div class="grid two">
+  <div class="card"><div class="calendar-head"><button id="prevMonth">‹</button><h2 id="monthTitle" style="margin:0"></h2><button id="nextMonth">›</button></div><div class="cal" id="calendarGrid"></div><div class="muted" style="margin-top:10px">Pilih tanggal untuk melihat atau menambahkan agenda.</div></div>
+  <div class="card"><h2>🗓️ Agenda tanggal <span id="selectedDateLabel"></span></h2><form id="eventForm"><label>Nama agenda</label><input id="eventTitle" placeholder="Contoh: Tryout Pahamify" required><div class="formgrid"><div><label>Jenis</label><select id="eventType"><option>Tryout</option><option>Belajar</option><option>Ujian sekolah</option><option>Deadline</option><option>Lainnya</option></select></div><div><label>Waktu (opsional)</label><input type="time" id="eventTime"></div></div><label>Catatan (opsional)</label><textarea id="eventNote" rows="2" placeholder="Materi / link / catatan..."></textarea><div class="actions"><button class="primary" type="submit">Tambah agenda</button></div></form><div id="eventList" class="list" style="margin-top:12px"></div></div>
+ </div>
+</section>
+<section class="page" id="targets">
+ <div class="grid two">
+  <div class="card"><h2>✨ Target harian</h2><div class="muted">Buat target kecil yang realistis. Centang saat selesai!</div><form id="taskForm"><label>Target belajar</label><input id="taskTitle" placeholder="Contoh: 20 soal Penalaran Umum" required><div class="formgrid"><div><label>Perkiraan durasi (menit)</label><input type="number" id="taskDuration" min="1" placeholder="30"></div><div><label>Kategori</label><select id="taskCategory"><option>Materi</option><option>Latihan soal</option><option>Tryout</option><option>Review</option><option>Lainnya</option></select></div></div><div class="actions"><button class="primary" type="submit">Tambah target</button></div></form><div id="taskList" style="margin-top:12px"></div></div>
+  <div class="card"><h2>🌷 Progress hari ini</h2><div class="num" id="taskProgress">0%</div><div class="bar" style="margin:10px 0"><span id="taskBar"></span></div><div class="muted" id="taskCaption">Belum ada target untuk hari ini.</div><div style="margin-top:18px"><h3>Target waktu belajar</h3><label>Target fokus harian (menit)</label><input type="number" id="dailyMinutes" min="1" placeholder="120"><div class="actions"><button onclick="saveDailyTarget()">Simpan target waktu</button></div><div class="muted" id="dailyProgressText"></div></div></div>
+ </div>
+</section>
+<section class="page" id="settings">
+ <div class="grid two">
+  <div class="card"><h2>🔔 Pengingat</h2>
+   <div class="muted" id="notifStatus"></div>
+   <div class="actions"><button class="primary" id="notifBtn">Aktifkan notifikasi</button><button id="testBtn">Tes pengingat</button></div>
+   <div style="margin-top:12px">
+    <label class="checkrow" style="margin:0;font-size:13px;color:var(--ink);font-weight:650"><input type="checkbox" id="optSound"> Bunyi alarm saat waktu habis</label>
+    <label class="checkrow" style="margin:0;font-size:13px;color:var(--ink);font-weight:650"><input type="checkbox" id="optVibrate"> Getar (di HP)</label>
+    <label class="checkrow" style="margin:0;font-size:13px;color:var(--ink);font-weight:650"><input type="checkbox" id="optDaily"> Ingatkan belajar tiap hari pukul <input type="time" id="dailyTime" style="width:auto;margin-left:4px"></label>
+    <label class="checkrow" style="margin:0;font-size:13px;color:var(--ink);font-weight:650"><input type="checkbox" id="optAgenda"> Ingatkan agenda 10 menit sebelum mulai</label>
+   </div>
+   <p class="muted">Timer tetap dihitung dari waktu sebenarnya, jadi aman kalau kamu pindah tab atau mengunci layar. Sesi yang selesai saat halaman ditutup akan tercatat otomatis begitu kamu membukanya lagi. Bunyi dan notifikasi hanya bisa muncul selagi halaman ini masih terbuka di browser. Untuk jaga-jaga, pasang juga alarm di jam HP.</p>
+  </div>
+  <div class="card"><h2>🎀 Teman belajar & suasana</h2>
+   <label>Teman belajar</label>
+   <select id="mascotSel"><option value="mochi">Mochi — bulatan lembut bertunas daun</option><option value="kumo">Kumo — awan kecil yang melayang</option><option value="kitsu">Kitsu — rubah mungil bertopi daun</option><option value="off">Matikan</option></select>
+   <label class="checkrow" style="margin:10px 0 0;font-size:13px;color:var(--ink);font-weight:650"><input type="checkbox" id="optFx"> Animasi latar (kelopak, daun, atau bintang)</label>
+   <div class="actions"><button class="softpink" id="cheerBtn">Sapa teman belajarmu 👋</button></div>
+   <p class="muted">Temanmu ikut menyemangati saat timer jalan, berpesta kecil saat sesi selesai, dan bisa diketuk kapan saja. Tema diganti lewat pilihan di pojok kanan atas.</p>
+  </div>
+ </div>
+</section>
+<div class="card" style="margin-top:14px"><h3>💾 Data & cadangan</h3><div class="muted">Data tersimpan di browser/perangkat ini. Ekspor cadangan secara berkala jika ingin pindah perangkat atau membersihkan data browser.</div><div class="actions"><button onclick="exportData()">Ekspor data</button><label class="btn" style="margin:0;cursor:pointer">Impor data<input type="file" id="importFile" accept="application/json" style="display:none"></label><button class="danger" onclick="clearData()">Hapus semua data</button></div></div>
+</main><footer>Made for your SNBT journey · data tersimpan lokal di perangkat ini 💗</footer><div id="fx" aria-hidden="true"></div><div class="buddy" id="buddy"><div class="bubble" id="buddyBubble"></div><div class="buddy-fig" id="buddyFig" role="button" tabindex="0" aria-label="Teman belajar, ketuk untuk menyapa"></div><span class="prop" id="buddyProp">📖</span></div><div class="alarm" id="alarm" role="alert"><div><strong id="alarmTitle"></strong><div class="muted" id="alarmBody"></div></div><button class="primary" onclick="closeAlarm()">OK</button></div><div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id), today=()=>dateStr(new Date());
+const defaultData={scores:[],events:[],tasks:{},sessions:[],target:0,campus:'Psikologi UNAIR',dailyMinutes:120,ui:{mascot:'mochi',fx:true,sound:true,vibrate:true,dailyOn:true,dailyTime:'19:00',agendaOn:true},notified:{ev:{}}};
+function mergeData(d){let m=JSON.parse(JSON.stringify(defaultData));if(d&&typeof d==='object')Object.assign(m,d);m.ui=Object.assign({},defaultData.ui,(d&&d.ui)||{});m.notified=Object.assign({ev:{}},(d&&d.notified)||{});if(!m.notified.ev)m.notified.ev={};return m}
+let data;try{data=mergeData(JSON.parse(localStorage.getItem('snbtJourney2027')||'null'))}catch(e){data=mergeData(null)}
+function persist(){try{localStorage.setItem('snbtJourney2027',JSON.stringify(data))}catch(e){}}
+function save(){persist();renderAll()}
+function toast(s){let t=$('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+function go(p){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));if(p==='calendar')renderCalendar()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.page));
+$('sDate').value=today();$('targetInput').value=data.target||'';$('campusInput').value=data.campus||'';
+$('scoreForm').onsubmit=e=>{e.preventDefault();let o={id:Date.now(),date:$('sDate').value,platform:$('sPlatform').value.trim(),name:$('sName').value.trim(),total:+$('sTotal').value,subs:{PU:$('sPU').value,PPU:$('sPPU').value,PBM:$('sPBM').value,PK:$('sPK').value,LBI:$('sLBI').value,LBE:$('sLBE').value,PM:$('sPM').value},note:$('sNote').value.trim()};data.scores.push(o);data.scores.sort((a,b)=>a.date.localeCompare(b.date));e.target.reset();$('sDate').value=today();save();toast('Nilai tryout tersimpan! 💗')};
+function saveTarget(){data.target=+$('targetInput').value||0;data.campus=$('campusInput').value.trim()||'Target kampus';save();toast('Target skor diperbarui!')}
+function editTarget(){go('scores');$('targetInput').focus()}
+function fmtMin(m){return `${Math.floor(m/60)}j ${m%60}m`}
+function minutesAll(){return data.sessions.reduce((a,b)=>a+b.minutes,0)}
+function minutesToday(){return data.sessions.filter(x=>x.date===today()).reduce((a,b)=>a+b.minutes,0)}
+function drawChart(canvas,values){let c=$(canvas),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);if(values.length<1)return;let cs=getComputedStyle(document.body),gC=cs.getPropertyValue('--line').trim()||'#edf0f6',mC=cs.getPropertyValue('--muted').trim()||'#8492a8',aC=cs.getPropertyValue('--acc').trim()||'#8baee0',bC=cs.getPropertyValue('--bar2').trim()||'#e8a9c2';let pad=35,max=Math.max(100,...values.map(v=>v.total))*1.12,min=Math.min(0,...values.map(v=>v.total));ctx.strokeStyle=gC;ctx.fillStyle=mC;ctx.font='11px system-ui';for(let i=0;i<4;i++){let y=pad+(h-pad*1.5)*i/3;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(w-12,y);ctx.stroke();ctx.fillText(Math.round(max-(max-min)*i/3),2,y+4)}let pts=values.map((v,i)=>({x:pad+(w-pad-20)*(values.length===1?.5:i/(values.length-1)),y:pad+(h-pad*1.5)*(1-(v.total-min)/(max-min)),v}));ctx.strokeStyle=aC;ctx.lineWidth=3;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();pts.forEach(p=>{ctx.fillStyle=bC;ctx.beginPath();ctx.arc(p.x,p.y,4,0,7);ctx.fill();ctx.fillStyle=mC;ctx.fillText(p.v.name.slice(0,9),p.x-20,h-8)})}
+function renderScores(){let rows=$('scoreRows');rows.innerHTML='';[...data.scores].reverse().forEach(s=>{let tr=document.createElement('tr');tr.innerHTML=`<td>${s.date}</td><td><b>${esc(s.platform)}</b><br>${esc(s.name)}</td><td><b>${s.total}</b></td><td>${esc(s.note||'—')}</td><td><button class="danger" onclick="delScore(${s.id})">Hapus</button></td>`;rows.append(tr)});$('scoreEmpty').style.display=data.scores.length?'none':'block';$('homeChartEmpty').style.display=data.scores.length?'none':'block';drawChart('homeChart',data.scores)}
+const SUBS=['PU','PPU','PBM','PK','LBI','LBE','PM'];
+function renderSubAnalysis(){
+ let box=$('subAnalysis'),rows=SUBS.map(k=>{let vals=data.scores.filter(s=>s.subs&&s.subs[k]!==''&&s.subs[k]!=null&&!isNaN(+s.subs[k])).map(s=>+s.subs[k]);return {k,n:vals.length,avg:vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null,last:vals.length?vals[vals.length-1]:null,prev:vals.length>1?vals[vals.length-2]:null}});
+ let filled=rows.filter(r=>r.n>0);
+ if(!filled.length){box.innerHTML='<div class="empty">Isi skor per subtes saat input tryout untuk melihat analisisnya.</div>';$('weakTag').textContent='—';$('subInsight').textContent='';return}
+ let max=Math.max(100,...filled.map(r=>Math.max(r.avg,r.last))),weak=filled.reduce((a,b)=>a.avg<=b.avg?a:b),strong=filled.reduce((a,b)=>a.avg>=b.avg?a:b);
+ box.innerHTML=rows.map(r=>{if(!r.n)return `<div class="item"><strong>${r.k}</strong><span class="muted">belum ada data</span></div>`;let trend=r.prev==null?'':(r.last>r.prev?` <span style="color:#477d69">▲ ${(r.last-r.prev).toFixed(1)}</span>`:r.last<r.prev?` <span style="color:#a45151">▼ ${(r.prev-r.last).toFixed(1)}</span>`:'');return `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><strong>${r.k}${r.k===weak.k&&filled.length>1?' 🌱':''}</strong><span>rata-rata <b>${r.avg.toFixed(1)}</b> · terakhir <b>${r.last}</b>${trend}</span></div><div class="bar" style="margin-top:4px"><span style="width:${Math.min(100,r.avg/max*100)}%"></span></div></div>`}).join('');
+ $('weakTag').textContent=filled.length>1?'Prioritas: '+weak.k:'Data masih sedikit';
+ $('subInsight').textContent=filled.length>1?`Rata-rata terendah ada di ${weak.k} (${weak.avg.toFixed(1)}), tertinggi di ${strong.k} (${strong.avg.toFixed(1)}). Pertimbangkan porsi latihan lebih banyak untuk ${weak.k}.`:'Isi lebih banyak subtes agar perbandingannya terlihat.';
+}
+function renderCountdown(){
+ let v=data.examDate,d=$('examDate');if(d.value!==(v||''))d.value=v||'';
+ if(!v){$('cdDays').textContent='—';$('cdWeeks').textContent='—';$('cdBadge').textContent='Atur tanggal';$('cdHint').textContent='Pilih tanggal ujianmu di kolom tanggal. Tanggal resmi SNBT 2027 ada di pengumuman SNPMB, jadi pastikan cocok.';return}
+ let diff=Math.round((new Date(v+'T00:00:00')-new Date(today()+'T00:00:00'))/86400000);
+ if(diff<0){$('cdDays').textContent='Selesai';$('cdWeeks').textContent='—';$('cdBadge').textContent='Sudah lewat';$('cdHint').textContent='Tanggal ujian sudah lewat. Ganti tanggal jika ada jadwal baru.';return}
+ $('cdDays').textContent=diff+' hari';$('cdWeeks').textContent=(diff/7).toFixed(1)+' mgg';
+ $('cdBadge').textContent=diff===0?'Hari H! 🍀':diff<=30?'Sprint terakhir 🚀':diff<=100?'Tancap gas 💪':'Masih ada waktu 🌷';
+ $('cdHint').textContent=data.dailyMinutes?`Dengan target ${data.dailyMinutes} menit/hari, kamu punya sekitar ${fmtMin(diff*data.dailyMinutes)} waktu fokus tersisa.`:'';
+}
+$('examDate').onchange=e=>{data.examDate=e.target.value;save();toast('Tanggal ujian disimpan ⏰')};
+function delScore(id){if(confirm('Hapus hasil tryout ini?')){data.scores=data.scores.filter(s=>s.id!==id);save()}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function taskArr(){return data.tasks[today()]||[]}
+$('taskForm').onsubmit=e=>{e.preventDefault();let a=taskArr();a.push({id:Date.now(),title:$('taskTitle').value.trim(),duration:+$('taskDuration').value||0,category:$('taskCategory').value,done:false});data.tasks[today()]=a;e.target.reset();save();toast('Target ditambahkan 🌷')};
+function toggleTask(id){let a=taskArr();let t=a.find(x=>x.id===id);if(t)t.done=!t.done;data.tasks[today()]=a;save()}
+function delTask(id){data.tasks[today()]=taskArr().filter(x=>x.id!==id);save()}
+function saveDailyTarget(){data.dailyMinutes=Math.max(1,+$('dailyMinutes').value||120);save();toast('Target waktu disimpan!')}
+function renderTasks(){let a=taskArr(),done=a.filter(x=>x.done).length,p=a.length?Math.round(done/a.length*100):0;$('taskList').innerHTML=a.length?a.map(t=>`<div class="checkrow"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"><div style="flex:1"><strong style="${t.done?'text-decoration:line-through;color:#9aa5b7':''}">${esc(t.title)}</strong><small>${esc(t.category)} · ${t.duration||'—'} menit</small></div><button class="danger" onclick="delTask(${t.id})">×</button></div>`).join(''):'<div class="empty">Belum ada target. Tambahkan satu target kecil dulu ✨</div>';$('taskProgress').textContent=p+'%';$('taskBar').style.width=p+'%';$('taskCaption').textContent=`${done} dari ${a.length} target selesai.`;$('dailyMinutes').value=data.dailyMinutes||120;$('dailyProgressText').textContent=`Fokus hari ini: ${minutesToday()} / ${data.dailyMinutes||120} menit.`;$('homeTasks').innerHTML=a.length?a.slice(0,4).map(t=>`<div class="item"><div><strong>${t.done?'☑':'○'} ${esc(t.title)}</strong><small>${t.duration||'—'} menit</small></div><span class="pill ${t.done?'mint':''}">${t.done?'Selesai':'Target'}</span></div>`).join(''):'<div class="empty">Belum ada target harian.</div>'}
+let calDate=new Date(),selected=today();
+function dateStr(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function renderCalendar(){let y=calDate.getFullYear(),m=calDate.getMonth();$('monthTitle').textContent=new Intl.DateTimeFormat('id-ID',{month:'long',year:'numeric'}).format(calDate);let first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),g=$('calendarGrid');g.innerHTML=['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map(x=>`<div class="dow">${x}</div>`).join('');for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let ds=dateStr(d),ev=data.events.filter(x=>x.date===ds);let el=document.createElement('div');el.className='day'+(d.getMonth()!==m?' out':'')+(ds===today()?' today':'')+(ds===selected?' selected':'');el.innerHTML=`<span class="dnum">${d.getDate()}</span>${ev.slice(0,2).map(x=>`<span class="event">${esc(x.title)}</span>`).join('')}${ev.length>2?`<span class="muted">+${ev.length-2}</span>`:''}`;el.onclick=()=>{selected=ds;renderCalendar()};g.append(el)}$('selectedDateLabel').textContent=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'short'}).format(new Date(selected+'T00:00:00'));let evs=data.events.filter(x=>x.date===selected);$('eventList').innerHTML=evs.length?evs.map(x=>`<div class="item"><div><strong>${esc(x.title)}</strong><small>${esc(x.type)} ${x.time?'· '+x.time:''} ${x.note?'· '+esc(x.note):''}</small></div><button class="danger" onclick="delEvent(${x.id})">Hapus</button></div>`).join(''):'<div class="empty">Belum ada agenda di tanggal ini.</div>'}
+$('prevMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()-1);renderCalendar()};$('nextMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()+1);renderCalendar()};
+$('eventForm').onsubmit=e=>{e.preventDefault();data.events.push({id:Date.now(),date:selected,title:$('eventTitle').value.trim(),type:$('eventType').value,time:$('eventTime').value,note:$('eventNote').value.trim()});e.target.reset();save();toast('Agenda masuk kalender! 🗓️')};
+function delEvent(id){data.events=data.events.filter(x=>x.id!==id);save()}
+function renderUpcoming(){$('upcoming').innerHTML=data.events.filter(x=>x.date>=today()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,4).map(x=>`<div class="item"><div><strong>${esc(x.title)}</strong><small>${x.date} · ${esc(x.type)}</small></div><span class="pill pink">${x.time||'Agenda'}</span></div>`).join('')||'<div class="empty">Belum ada agenda terdekat.</div>'}
+const TKEY='snbtTimerV1';
+function newTimerState(){return {mode:'Fokus',duration:1500,left:1500,running:false,endAt:null,topic:''}}
+function loadTimer(){try{let t=JSON.parse(localStorage.getItem(TKEY)||'null');if(t&&t.duration>0)return Object.assign(newTimerState(),t)}catch(e){}return newTimerState()}
+let tm=loadTimer(),tickW=null,tickI=null,titleAlert='',lastCheck=0;
+function saveTimer(){try{localStorage.setItem(TKEY,JSON.stringify(tm))}catch(e){}}
+function remainingNow(){return tm.running?Math.max(0,Math.ceil((tm.endAt-Date.now())/1000)):tm.left}
+function syncModeButtons(){document.querySelectorAll('[data-min]').forEach(b=>b.classList.toggle('active',b.dataset.mode===tm.mode&&+b.dataset.min*60===tm.duration))}
+function updateClock(){
+ let r=remainingNow(),mm=Math.floor(r/60),ss=r%60,txt=String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');
+ $('clock').textContent=txt;$('timerBar').style.width=((tm.duration-r)/tm.duration*100)+'%';
+ let paused=!tm.running&&tm.left<tm.duration&&tm.left>0;
+ $('startTimer').textContent=paused?'Lanjut':'Mulai';$('startTimer').disabled=tm.running;
+ $('timerLabel').textContent=tm.running?(tm.mode==='Fokus'?'Lagi fokus… timer tetap jalan walau kamu keluar dari halaman ini 🌷':'Istirahat dulu, nikmati sebentar 🍵'):paused?'Dijeda. Lanjutkan kapan pun kamu siap 🌷':(tm.mode==='Fokus'?'Waktunya fokus satu langkah kecil 🌷':'Istirahat sebentar, kamu sudah berusaha!');
+ let chip=$('timerChip');chip.style.display=tm.running?'':'none';chip.textContent='⏳ '+txt+' · '+tm.mode;
+ document.title=titleAlert||(tm.running?txt+' · '+tm.mode+' — My SNBT Journey':'My SNBT Journey 2027');
+}
+function startTimer(){if(tm.running)return;unlockAudio();if(tm.left<=0)tm.left=tm.duration;tm.endAt=Date.now()+tm.left*1000;tm.running=true;tm.topic=$('focusTopic').value.trim();saveTimer();ensureTicker();updateClock();renderBuddy();if(tm.mode==='Fokus')say(pick(MSG.study))}
+function pauseTimer(){if(!tm.running)return;tm.left=remainingNow();tm.running=false;tm.endAt=null;saveTimer();updateClock();renderBuddy();say(pick(MSG.pause))}
+function resetTimer(){tm.running=false;tm.endAt=null;tm.left=tm.duration;saveTimer();updateClock();renderBuddy()}
+function setMode(mode,min){tm.running=false;tm.endAt=null;tm.mode=mode;tm.duration=min*60;tm.left=tm.duration;saveTimer();syncModeButtons();updateClock();renderBuddy()}
+function completeTimer(endMs){
+ let wasFocus=tm.mode==='Fokus',mins=tm.duration/60,late=Date.now()-endMs>5000;
+ tm.running=false;tm.endAt=null;tm.left=tm.duration;saveTimer();
+ if(wasFocus){data.sessions.push({date:dateStr(new Date(endMs)),minutes:mins,topic:tm.topic||''});persist()}
+ let title=wasFocus?'Sesi fokus selesai 🎉':'Istirahat selesai 🌷';
+ let body=wasFocus?(mins+' menit belajarmu tercatat'+(late?' (selesai saat kamu pergi)':'')+'. Waktunya rehat sebentar!'):'Siap lanjut fokus lagi?';
+ notify(title,body,'timer');
+ if(wasFocus)cheer();
+ renderAll();updateClock();
+}
+function tick(){
+ if(tm.running&&remainingNow()<=0)completeTimer(tm.endAt);
+ updateClock();
+ let n=Date.now();if(n-lastCheck>10000){lastCheck=n;checkReminders()}
+}
+function ensureTicker(){
+ if(tickW||tickI)return;
+ try{let b=new Blob(['setInterval(function(){postMessage(1)},1000)'],{type:'text/javascript'});tickW=new Worker(URL.createObjectURL(b));tickW.onmessage=tick;tickW.onerror=()=>{try{tickW.terminate()}catch(e){}tickW=null;if(!tickI)tickI=setInterval(tick,1000)}}
+ catch(e){tickI=setInterval(tick,1000)}
+}
+document.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode,+b.dataset.min));
+$('startTimer').onclick=()=>startTimer();$('pauseTimer').onclick=()=>pauseTimer();$('resetTimer').onclick=()=>resetTimer();
+$('focusTopic').oninput=e=>{tm.topic=e.target.value;saveTimer()};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){titleAlert='';tick()}});
+window.addEventListener('focus',()=>{titleAlert='';tick()});
+function renderHome(){let n=data.scores.length,avg=n?Math.round(data.scores.reduce((a,b)=>a+b.total,0)/n):null;$('statTO').textContent=n;$('statAvg').textContent=avg??'—';$('statTime').textContent=fmtMin(minutesAll());let a=taskArr(),p=a.length?Math.round(a.filter(x=>x.done).length/a.length*100):0;$('statTasks').textContent=p+'%';$('targetDisplay').textContent=data.target?data.target+' poin':'Belum diatur';let latest=data.scores[data.scores.length-1]?.total||0,percent=data.target?Math.min(100,Math.round(latest/data.target*100)):0;$('targetBar').style.width=percent+'%';$('targetCaption').textContent=data.target?`Skor TO terakhir ${latest||'—'} · ${percent}% dari target · ${data.campus}`:'Atur target skor dan kampus impianmu.';$('todayFocus').textContent=minutesToday()+' menit';$('allFocus').textContent=minutesAll()+' menit'}
+
+function activeDateSet(){
+ let set=new Set();
+ Object.entries(data.tasks||{}).forEach(([date,arr])=>{if((arr||[]).some(t=>t.done))set.add(date)});
+ (data.sessions||[]).forEach(s=>{if(s.minutes>0)set.add(s.date)});
+ return [...set].sort();
+}
+function streakStats(){
+ let dates=activeDateSet(),set=new Set(dates),best=0,run=0,prev=null;
+ dates.forEach(ds=>{let d=new Date(ds+'T00:00:00');if(prev){let gap=Math.round((d-prev)/86400000);run=gap===1?run+1:1}else run=1;best=Math.max(best,run);prev=d});
+ let base=new Date(today()+'T00:00:00'),yest=new Date(base);yest.setDate(yest.getDate()-1);
+ let current=0,cur=new Date(set.has(today())?base:yest);
+ if(set.has(dateStr(cur))){while(set.has(dateStr(cur))){current++;cur.setDate(cur.getDate()-1)}}
+ let week=[];for(let i=6;i>=0;i--){let d=new Date(base);d.setDate(d.getDate()-i);week.push({label:['Min','Sen','Sel','Rab','Kam','Jum','Sab'][d.getDay()],done:set.has(dateStr(d))})}
+ return {current,best,active:dates.length,week};
+}
+function renderStreak(){
+ let s=streakStats();
+ $('streakStat').textContent='🔥 '+s.current;
+ $('bestStreakTag').textContent='Best: '+s.best+' hari';
+ $('currentStreak').textContent=s.current+' hari';
+ $('bestStreak').textContent=s.best+' hari';
+ $('activeDays').textContent=s.active;
+ $('streakBadge').textContent=s.current>=30?'Legend! 🏆':s.current>=14?'Two-week star ✨':s.current>=7?'One week! 🌷':s.current>=3?'On a roll! 💗':'Start your streak';
+ $('weekStreak').innerHTML=s.week.map(x=>`<span class="${x.done?'done':''}">${x.label}<br>${x.done?'🔥':'·'}</span>`).join('');
+}
+const FX={pastel:{e:['🌸','🌷','✨'],m:'fall'},glass:{e:['✨','🤍','☁️'],m:'fall'},lavender:{e:['💜','✨','🦋'],m:'fall'},mint:{e:['🍃','✨','🌿'],m:'fall'},meadow:{e:['🍃','🌼','🍀'],m:'fall'},sunset:{e:['🍂','✨','🧡'],m:'fall'},ocean:{e:['💧','✨','🐚'],m:'fall'},midnight:{e:['⭐','✨','🌙'],m:'twinkle'}};
+const THEMEC={pastel:'#eaf2ff',glass:'#dceaff',lavender:'#e8ddff',mint:'#dff5ed',meadow:'#d9efc4',sunset:'#ffdcc7',ocean:'#cfeefa',midnight:'#11162a'};
+function buildFx(){
+ let box=$('fx');box.innerHTML='';if(!data.ui.fx)return;
+ let c=FX[$('themeSelect').value]||FX.pastel,n=innerWidth<760?8:14;
+ for(let i=0;i<n;i++){let s=document.createElement('span');s.textContent=c.e[i%c.e.length];s.style.setProperty('--l',(Math.random()*96)+'%');s.style.setProperty('--s',(13+Math.random()*10)+'px');s.style.setProperty('--dx',(Math.random()*80-40)+'px');
+  if(c.m==='fall'){s.style.animation='fall '+(10+Math.random()*9)+'s linear '+(-Math.random()*14)+'s infinite'}
+  else{s.style.top=(Math.random()*90)+'%';s.style.animation='twinkle '+(2.5+Math.random()*3)+'s ease-in-out '+(-Math.random()*4)+'s infinite'}
+  box.append(s)}
+}
+function setTheme(theme){
+ [...document.body.classList].filter(c=>c.indexOf('theme-')===0).forEach(c=>document.body.classList.remove(c));
+ if(theme!=='pastel')document.body.classList.add('theme-'+theme);
+ data.theme=theme;try{localStorage.setItem('snbtJourneyTheme',theme)}catch(e){}
+ let m=document.querySelector('meta[name=theme-color]');if(m)m.content=THEMEC[theme]||'#eaf2ff';
+ buildFx();
+}
+$('themeSelect').value=localStorage.getItem('snbtJourneyTheme')||data.theme||'pastel';
+if(!$('themeSelect').value)$('themeSelect').value='pastel';
+$('themeSelect').onchange=e=>{setTheme(e.target.value);renderScores();toast('Tema berhasil diganti ✨')};
+setTheme($('themeSelect').value);
+function renderAll(){renderScores();renderSubAnalysis();renderTasks();renderUpcoming();renderCalendar();renderHome();renderStreak();renderCountdown();renderBuddy();renderSettings()}
+
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-my-snbt-journey.json';a.click();URL.revokeObjectURL(a.href);toast('Cadangan data diunduh!')}
+$('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.scores||!d.events||!d.tasks)throw 0;if(confirm('Impor akan mengganti data yang sekarang. Lanjutkan?')){data=mergeData(d);save();toast('Data berhasil diimpor!')}}catch(_){alert('File cadangan tidak valid.')}e.target.value=''};r.readAsText(f)};
+function clearData(){if(confirm('Yakin hapus SEMUA data tracker? Sebaiknya ekspor cadangan dulu.')){localStorage.removeItem('snbtJourney2027');data=mergeData(null);tm=newTimerState();saveTimer();$('focusTopic').value='';syncModeButtons();save();updateClock();toast('Data sudah dikosongkan.')}}
+
+const BUDDIES={
+ mochi:{name:'Mochi',svg:`<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="110" rx="30" ry="5" fill="#0000001a"/><g class="fig-body"><ellipse cx="19" cy="84" rx="8" ry="7" fill="#fff8fb" stroke="#f1c7d6" stroke-width="2.5"/><ellipse cx="101" cy="84" rx="8" ry="7" fill="#fff8fb" stroke="#f1c7d6" stroke-width="2.5"/><g class="sprout" style="transform-origin:60px 40px"><path d="M60 42 C60 34 60 28 60 24" stroke="#6aa05a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M60 26 C50 16 38 20 36 30 C46 35 56 33 60 26Z" fill="#8cc472"/><path d="M60 26 C70 13 84 17 86 27 C76 33 65 32 60 26Z" fill="#a6d68a"/></g><path d="M60 40 C92 40 104 64 102 84 C100 102 82 108 60 108 C38 108 20 102 18 84 C16 64 28 40 60 40Z" fill="#fff8fb" stroke="#f1c7d6" stroke-width="2.5"/><ellipse class="eye" cx="45" cy="74" rx="3.6" ry="4.8" fill="#4a3b4f"/><ellipse class="eye" cx="75" cy="74" rx="3.6" ry="4.8" fill="#4a3b4f"/><ellipse cx="35" cy="84" rx="6.5" ry="4" fill="#f7a8c0" opacity=".6"/><ellipse cx="85" cy="84" rx="6.5" ry="4" fill="#f7a8c0" opacity=".6"/><path d="M54 84 Q60 90 66 84" stroke="#4a3b4f" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></svg>`},
+ kumo:{name:'Kumo',svg:`<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="112" rx="26" ry="4" fill="#0000001a"/><g class="drift"><g class="fig-body"><g fill="#f5f9ff" stroke="#c4d9f4" stroke-width="2.5"><circle cx="38" cy="72" r="20"/><circle cx="62" cy="55" r="26"/><circle cx="86" cy="72" r="19"/><rect x="22" y="70" width="76" height="28" rx="14"/></g><g fill="#f5f9ff"><circle cx="38" cy="72" r="20"/><circle cx="62" cy="55" r="26"/><circle cx="86" cy="72" r="19"/><rect x="22" y="70" width="76" height="28" rx="14"/></g><ellipse class="eye" cx="50" cy="76" rx="3.4" ry="4.6" fill="#3f4f6b"/><ellipse class="eye" cx="74" cy="76" rx="3.4" ry="4.6" fill="#3f4f6b"/><ellipse cx="41" cy="86" rx="6" ry="3.6" fill="#f7a8c0" opacity=".6"/><ellipse cx="83" cy="86" rx="6" ry="3.6" fill="#f7a8c0" opacity=".6"/><path d="M56 86 Q62 92 68 86" stroke="#3f4f6b" stroke-width="2.4" fill="none" stroke-linecap="round"/></g><circle class="tw" cx="102" cy="40" r="3" fill="#ffd77a"/><circle class="tw" style="animation-delay:-1.2s" cx="18" cy="52" r="2.4" fill="#ffd77a"/></g></svg>`},
+ kitsu:{name:'Kitsu',svg:`<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="58" cy="112" rx="30" ry="5" fill="#0000001a"/><g class="fig-body"><g class="tail" style="transform-origin:82px 96px"><path d="M80 100 C112 106 122 68 100 56 C104 74 96 88 78 90Z" fill="#f6b26f"/><path d="M100 56 C112 62 118 76 113 88 C108 80 103 70 100 56Z" fill="#fff4e3"/></g><ellipse cx="58" cy="90" rx="26" ry="20" fill="#f6b26f"/><ellipse cx="58" cy="95" rx="15" ry="13" fill="#fff4e3"/><ellipse cx="45" cy="108" rx="9" ry="5" fill="#8a5a3c"/><ellipse cx="71" cy="108" rx="9" ry="5" fill="#8a5a3c"/><path d="M30 48 L33 16 L55 36Z" fill="#f6b26f"/><path d="M86 48 L83 16 L61 36Z" fill="#f6b26f"/><path d="M36 38 L37 25 L47 34Z" fill="#f3a2b4"/><path d="M80 38 L79 25 L69 34Z" fill="#f3a2b4"/><ellipse cx="58" cy="54" rx="30" ry="24" fill="#f6b26f"/><path d="M28 58 C40 52 50 62 58 66 C66 62 76 52 88 58 C84 72 70 78 58 78 C46 78 32 72 28 58Z" fill="#fff4e3"/><ellipse class="eye" cx="46" cy="52" rx="3.2" ry="4.2" fill="#3b2a2a"/><ellipse class="eye" cx="70" cy="52" rx="3.2" ry="4.2" fill="#3b2a2a"/><ellipse cx="38" cy="62" rx="5" ry="3" fill="#f39aa8" opacity=".55"/><ellipse cx="78" cy="62" rx="5" ry="3" fill="#f39aa8" opacity=".55"/><ellipse cx="58" cy="63" rx="3.2" ry="2.4" fill="#3b2a2a"/><path d="M58 65 L58 68 M58 68 Q54 72 51 69 M58 68 Q62 72 65 69" stroke="#3b2a2a" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M42 32 C50 22 66 22 74 32 C66 37 50 37 42 32Z" fill="#8cc472"/><path d="M58 29 L58 23" stroke="#6aa05a" stroke-width="2.4" stroke-linecap="round"/></g></svg>`}
+};
+const MSG={
+ idle:['Pelan-pelan juga ga papa, yang penting jalan terus 🌷','Minum air dulu yuk 💧','Satu soal lagi, satu langkah lebih dekat ✨','Aku bangga sama usahamu hari ini 💗','Tarik napas dalam-dalam… lanjut lagi 🍃','Kamu lebih kuat dari yang kamu kira 🌸'],
+ study:['Fokus dulu ya, aku temenin 📖','Satu topik aja dulu, ga usah buru-buru','Kamu keren banget lagi fokus gini ✨','HP-nya dijauhin sebentar ya 🌿'],
+ pause:['Jeda dulu, ga papa kok 🌷','Ambil napas, nanti lanjut lagi ya 🍃']
+};
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function greet(){let h=new Date().getHours();return h<11?'Selamat pagi! Siap belajar hari ini? 🌅':h<15?'Selamat siang! Jangan lupa makan ya 🍙':h<18?'Selamat sore! Semangat ya ☁️':'Selamat malam! Satu sesi kecil dulu yuk 🌙'}
+let bubbleT=null;
+function say(t,ms){let b=$('buddyBubble');if(!b||data.ui.mascot==='off')return;b.textContent=t;b.classList.add('show');clearTimeout(bubbleT);bubbleT=setTimeout(()=>b.classList.remove('show'),ms||4800)}
+function renderBuddy(){
+ let el=$('buddy'),u=data.ui;el.classList.toggle('off',u.mascot==='off');
+ if(u.mascot!=='off'){let k=BUDDIES[u.mascot]?u.mascot:'mochi';if(el.dataset.k!==k){$('buddyFig').innerHTML=BUDDIES[k].svg;el.dataset.k=k}}
+ el.classList.toggle('studying',!!(tm.running&&tm.mode==='Fokus'));
+}
+function burst(){
+ let r=$('buddyFig').getBoundingClientRect(),em=['🎉','✨','💗','🌸','⭐'];
+ for(let i=0;i<10;i++){let s=document.createElement('span');s.className='confetti';s.textContent=em[i%em.length];s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height/3)+'px';s.style.setProperty('--x',(Math.random()*200-100)+'px');s.style.setProperty('--y',(-Math.random()*140-30)+'px');document.body.append(s);setTimeout(()=>s.remove(),1400)}
+}
+function cheer(){if(data.ui.mascot==='off')return;let el=$('buddy');el.classList.remove('celebrate');void el.offsetWidth;el.classList.add('celebrate');setTimeout(()=>el.classList.remove('celebrate'),1900);burst()}
+$('buddyFig').onclick=()=>{cheer();say(pick(tm.running&&tm.mode==='Fokus'?MSG.study:MSG.idle))};
+$('buddyFig').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('buddyFig').click()}};
+setInterval(()=>{if(document.visibilityState==='visible'&&data.ui.mascot!=='off'&&!$('buddyBubble').classList.contains('show'))say(pick(tm.running&&tm.mode==='Fokus'?MSG.study:MSG.idle))},50000);
+
+let actx=null;
+function unlockAudio(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}}
+document.addEventListener('pointerdown',unlockAudio,{once:true});
+function beep(){
+ if(!data.ui.sound)return;
+ try{unlockAudio();let t=actx.currentTime;[0,.28,.56].forEach((d,i)=>{let o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=[660,880,1046][i];g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.25,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.25);o.connect(g);g.connect(actx.destination);o.start(t+d);o.stop(t+d+.27)})}catch(e){}
+}
+function sysNotify(title,body,tag){
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ try{let n=new Notification(title,{body:body,tag:tag||'snbt',renotify:true});n.onclick=()=>{window.focus();n.close()}}catch(e){if(navigator.serviceWorker){navigator.serviceWorker.getRegistration().then(r=>{if(r)r.showNotification(title,{body:body,tag:tag||'snbt',icon:'icon-192.png'})}).catch(()=>{})}}
+}
+function showAlarm(title,body){$('alarmTitle').textContent=title;$('alarmBody').textContent=body;$('alarm').classList.add('show')}
+function closeAlarm(){$('alarm').classList.remove('show')}
+function notify(title,body,tag,force){
+ showAlarm(title,body);beep();
+ if(data.ui.vibrate&&navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)){try{navigator.vibrate([200,100,200])}catch(e){}}
+ if(document.visibilityState!=='visible')titleAlert='🔔 '+title;
+ if(force||document.visibilityState!=='visible')sysNotify(title,body,tag);
+}
+function checkReminders(){
+ let now=new Date(),key=dateStr(now),mins=now.getHours()*60+now.getMinutes(),u=data.ui;
+ if(u.dailyOn&&u.dailyTime){
+  let hm=u.dailyTime.split(':').map(Number),t=hm[0]*60+hm[1];
+  if(mins>=t&&mins<t+30&&data.notified.daily!==key){
+   data.notified.daily=key;persist();
+   if(activeDateSet().indexOf(key)<0){let left=taskArr().filter(x=>!x.done).length;notify('Waktunya belajar 🌷',left?'Masih ada '+left+' target hari ini. Mulai dari yang paling kecil ya!':'Yuk mulai satu sesi fokus 25 menit, pelan-pelan aja.','daily')}
+  }
+ }
+ if(u.agendaOn){
+  data.events.forEach(ev=>{
+   if(!ev.time||data.notified.ev[ev.id])return;
+   let at=new Date(ev.date+'T'+ev.time+':00').getTime(),n=now.getTime();
+   if(n>=at-10*60000&&n<at+30*60000){data.notified.ev[ev.id]=1;persist();notify('Sebentar lagi: '+ev.title,(ev.type||'Agenda')+' pukul '+ev.time+(ev.note?' · '+ev.note:''),'ev'+ev.id)}
+  });
+ }
+}
+function renderSettings(){
+ let u=data.ui;$('optSound').checked=u.sound;$('optVibrate').checked=u.vibrate;$('optDaily').checked=u.dailyOn;$('dailyTime').value=u.dailyTime;$('optAgenda').checked=u.agendaOn;$('optFx').checked=u.fx;$('mascotSel').value=u.mascot;
+ let st;
+ if(!('Notification' in window))st='Browser ini belum mendukung notifikasi sistem. Pengingat tetap muncul di dalam halaman (banner, bunyi, getar).';
+ else{let p=Notification.permission;st=p==='granted'?'Notifikasi sistem aktif ✅ Muncul saat kamu sedang di tab atau aplikasi lain.':p==='denied'?'Notifikasi diblokir di pengaturan browser. Pengingat tetap muncul di dalam halaman.':'Notifikasi sistem belum diaktifkan. Ketuk tombol di bawah untuk mengizinkan.'}
+ $('notifStatus').textContent=st;
+}
+[['optVibrate','vibrate'],['optDaily','dailyOn'],['optAgenda','agendaOn']].forEach(a=>$(a[0]).onchange=e=>{data.ui[a[1]]=e.target.checked;persist()});
+$('optSound').onchange=e=>{data.ui.sound=e.target.checked;persist();if(e.target.checked){unlockAudio();beep()}};
+$('dailyTime').onchange=e=>{data.ui.dailyTime=e.target.value||'19:00';delete data.notified.daily;persist();toast('Jam pengingat disimpan ⏰')};
+$('optFx').onchange=e=>{data.ui.fx=e.target.checked;persist();buildFx()};
+$('mascotSel').onchange=e=>{data.ui.mascot=e.target.value;persist();renderBuddy();if(e.target.value!=='off'){cheer();say('Halo! Aku '+BUDDIES[e.target.value].name+', temen belajarmu 💗')}};
+$('cheerBtn').onclick=()=>{cheer();say(pick(MSG.idle))};
+$('notifBtn').onclick=()=>{if(!('Notification' in window)){toast('Browser ini belum mendukung notifikasi sistem');return}try{Promise.resolve(Notification.requestPermission()).then(()=>renderSettings())}catch(e){renderSettings()}};
+$('testBtn').onclick=()=>{unlockAudio();notify('Tes pengingat 🔔','Kalau kamu melihat ini, pengingatnya berfungsi!','test',true);cheer()};
+
+renderAll();
+(function initApp(){
+ if(!(tm.left>=0&&tm.left<=tm.duration))tm.left=tm.duration;
+ if(tm.running&&typeof tm.endAt!=='number'){tm.running=false;tm.endAt=null;tm.left=tm.duration}
+ $('focusTopic').value=tm.topic||'';syncModeButtons();ensureTicker();
+ if(tm.running&&remainingNow()<=0)completeTimer(tm.endAt);
+ updateClock();renderBuddy();setTimeout(()=>say(greet(),6000),1200);
+ lastCheck=0;tick();
+})();
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body></html>
